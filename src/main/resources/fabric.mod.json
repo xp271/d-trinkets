@@ -1,0 +1,48 @@
+{
+	"schemaVersion": 1,
+	"id": "d-trinkets",
+	"version": "${version}",
+	"name": "D-Trinkets",
+	"description": "一个基于 Fabric 1.20.1 的饰品模组",
+	"authors": [
+		"D"
+	],
+	"contact": {
+		"homepage": "https://example.com",
+		"sources": "https://example.com"
+	},
+	"license": "MIT",
+	"icon": "assets/d-trinkets/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.dtrinkets.DTrinkets"
+		],
+		"client": [
+			"com.dtrinkets.DTrinketsClient"
+		],
+		"cardinal-components": [
+			"com.dtrinkets.registry.ModComponents"
+		]
+	},
+	"custom": {
+		"cardinal-components": [
+			"d-trinkets:boss_killer",
+			"d-trinkets:overload_tracker"
+		]
+	},
+	"mixins": [
+		"d-trinkets.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.14.22",
+		"fabric-api": "*",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"trinkets": ">=3.7.1"
+	},
+	"suggests": {
+		"another-mod": "*"
+	}
+}
+

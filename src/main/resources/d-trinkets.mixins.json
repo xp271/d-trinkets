@@ -1,0 +1,21 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "com.dtrinkets.mixins",
+	"compatibilityLevel": "JAVA_17",
+	"mixins": [
+		"LivingEntityAttributesMixin",
+		"LivingEntityHurtMixin",
+		"AdvancementTrackerMixin",
+		"ServerPlayerEntityPersistentDataMixin",
+		"OverloadEffectMixin",
+		"PlayerDropItemMixin",
+		"PlayerInteractMixin"
+	],
+	"client": [
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
+
