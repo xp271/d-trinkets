@@ -5,6 +5,7 @@ import com.dtrinkets.item.AchievementPowerItem;
 import com.dtrinkets.item.ArtifactSlotExpanderItem;
 import com.dtrinkets.item.BloodOathTrinketItem;
 import com.dtrinkets.item.BossKillerItem;
+import com.dtrinkets.item.CocktailItem;
 import com.dtrinkets.item.ConstantPowerItem;
 import com.dtrinkets.item.ExampleArtifactItem;
 import com.dtrinkets.item.OverloadEngineItem;
@@ -48,6 +49,10 @@ public class ModItems {
 	// 超载引擎（神器）- 攻击时几率超载提升伤害，冷却期间降低伤害
 	public static final Item OVERLOAD_ENGINE = registerItem("overload_engine",
 			new OverloadEngineItem(new Item.Settings()));
+
+	// 鸡尾酒（神器）- 将玩家的所有伤害随机转换为其他伤害类型
+	public static final Item COCKTAIL = registerItem("cocktail",
+			new CocktailItem(new Item.Settings()));
 
 	// 真空零点能收集器（神器）- 减少 d-core 媒质消耗
 	// 物品本身总是存在，但只有在检测到 d-core 时才注册到游戏中

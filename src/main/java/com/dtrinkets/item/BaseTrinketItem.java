@@ -3,6 +3,7 @@ package com.dtrinkets.item;
 import dev.emi.trinkets.api.SlotReference;
 import dev.emi.trinkets.api.Trinket;
 import dev.emi.trinkets.api.TrinketItem;
+import dev.emi.trinkets.api.TrinketsApi;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.ItemStack;
 
@@ -46,11 +47,26 @@ public class BaseTrinketItem extends TrinketItem implements Trinket {
 	
 	/**
 	 * 是否可以装备该饰品
+	 * 限制：每个饰品类型只能同时装备一个
 	 */
 	@Override
 	public boolean canEquip(ItemStack stack, SlotReference slot, LivingEntity entity) {
-		// 可以在这里添加装备条件检查
-		// 例如：检查玩家等级、检查其他装备等
+		// 检查是否已经装备了相同类型的饰品
+		var opt = TrinketsApi.getTrinketComponent(entity);
+		if (opt.isPresent()) {
+			// 遍历所有已装备的饰品
+			for (var entry : opt.get().getAllEquipped()) {
+				ItemStack equippedStack = entry.getRight();
+				// 跳过当前正在装备的槽位（允许替换）
+				if (entry.getLeft().equals(slot)) {
+					continue;
+				}
+				// 检查是否已经装备了相同类型的饰品
+				if (equippedStack.getItem() == this) {
+					return false; // 已经装备了相同类型的饰品，不允许重复装备
+				}
+			}
+		}
 		return true;
 	}
 }

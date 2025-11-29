@@ -38,6 +38,7 @@ public class ModConfig {
 		public VacuumCollectorConfig vacuumCollector = new VacuumCollectorConfig();
 		public BloodOathConfig bloodOath = new BloodOathConfig();
 		public OverloadEngineConfig overloadEngine = new OverloadEngineConfig();
+		public CocktailConfig cocktail = new CocktailConfig();
 		
 		public static class ExampleArtifactConfig {
 			/**
@@ -114,18 +115,18 @@ public class ModConfig {
 			public double triggerChance = 0.25;
 
 			/**
-			 * 视为“附魔等级 +X”时对应的伤害提升系数（每级），用于近似所有附魔等级提升带来的伤害收益。
+			 * 视为"附魔等级 +X"时对应的伤害提升系数（每级），用于近似所有附魔等级提升带来的伤害收益。
 			 * 实际伤害加成为：damageBonusPerLevel * enchantIncreaseLevels。
 			 */
-			public double damageBonusPerLevel = 0.25; // 每“+1 等级”约 +25% 伤害
+			public double damageBonusPerLevel = 0.25; // 每"+1 等级"约 +25% 伤害
 
 			/**
-			 * 超载成功时，视为主手武器所有附魔等级提升的“等级数”（仅用于计算伤害加成）。
+			 * 超载成功时，视为主手武器所有附魔等级提升的"等级数"（仅用于计算伤害加成）。
 			 */
 			public int enchantIncreaseLevels = 2;
 
 			/**
-			 * 冷却期间视为主手武器所有附魔等级降低的“等级数”（仅用于计算伤害惩罚）。
+			 * 冷却期间视为主手武器所有附魔等级降低的"等级数"（仅用于计算伤害惩罚）。
 			 */
 			public int enchantPenaltyLevels = 1;
 
@@ -138,6 +139,24 @@ public class ModConfig {
 			 * 冷却时间（tick），从超载开始算起，持续 buff + 冷却 总时长。
 			 */
 			public int cooldownTicks = 200; // 10 秒
+		}
+
+		public static class CocktailConfig {
+			/**
+			 * 伤害类型黑名单
+			 * 这些伤害类型不会从随机抽取池中被选择
+			 * 格式：["minecraft:player", "minecraft:magic", ...]
+			 * 
+			 * 默认黑名单包含一些不适合作为攻击伤害的类型：
+			 * - minecraft:out_of_world: 虚空伤害（会导致玩家被踢出世界）
+			 * - minecraft:generic_kill: 通用击杀（可能导致问题）
+			 */
+			public java.util.List<String> damageTypeBlacklist = new java.util.ArrayList<>(
+					java.util.Arrays.asList(
+							"minecraft:out_of_world",
+							"minecraft:generic_kill"
+					)
+			);
 		}
 	}
 	
@@ -186,6 +205,9 @@ public class ModConfig {
 			if (json.has("overloadEngine")) {
 				config.overloadEngine = GSON.fromJson(json.get("overloadEngine"), ConfigData.OverloadEngineConfig.class);
 			}
+			if (json.has("cocktail")) {
+				config.cocktail = GSON.fromJson(json.get("cocktail"), ConfigData.CocktailConfig.class);
+			}
 			
 			DTrinkets.LOGGER.info("已加载配置文件：{}", configPath);
 		} catch (Exception e) {
@@ -216,6 +238,7 @@ public class ModConfig {
 			json.add("vacuumCollector", GSON.toJsonTree(config.vacuumCollector));
 			json.add("bloodOath", GSON.toJsonTree(config.bloodOath));
 			json.add("overloadEngine", GSON.toJsonTree(config.overloadEngine));
+			json.add("cocktail", GSON.toJsonTree(config.cocktail));
 			
 			// 写入文件
 			try (FileWriter writer = new FileWriter(configFile)) {

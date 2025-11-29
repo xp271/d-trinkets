@@ -36,6 +36,9 @@
 	"effect.d-trinkets.overload_cooldown": "超载冷却",
 	"item.d-trinkets.vacuum_zero_point_collector": "真空零点能收集器",
 	"item.d-trinkets.vacuum_zero_point_collector.tooltip": "从虚空中撷取微弱的能量，融入每一道咒式",
-	"item.d-trinkets.vacuum_zero_point_collector.effect": "所有媒质消耗减少 %s%%"
+	"item.d-trinkets.vacuum_zero_point_collector.effect": "所有媒质消耗减少 %s%%",
+	"item.d-trinkets.cocktail": "鸡尾酒",
+	"item.d-trinkets.cocktail.tooltip": "混合了各种伤害的奇妙饮品，让每一次攻击都充满未知",
+	"item.d-trinkets.cocktail.effect": "将你的所有伤害随机转换为其他伤害类型"
 }
 

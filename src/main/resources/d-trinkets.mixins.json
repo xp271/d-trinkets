@@ -10,7 +10,8 @@
 		"ServerPlayerEntityPersistentDataMixin",
 		"OverloadEffectMixin",
 		"PlayerDropItemMixin",
-		"PlayerInteractMixin"
+		"PlayerInteractMixin",
+		"RandomDamageTypeMixin"
 	],
 	"client": [
 	],

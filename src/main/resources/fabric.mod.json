@@ -28,7 +28,8 @@
 	"custom": {
 		"cardinal-components": [
 			"d-trinkets:boss_killer",
-			"d-trinkets:overload_tracker"
+			"d-trinkets:overload_tracker",
+			"d-trinkets:damage_type_cache"
 		]
 	},
 	"mixins": [

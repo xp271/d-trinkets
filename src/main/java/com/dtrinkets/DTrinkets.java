@@ -36,6 +36,7 @@ public class DTrinkets implements ModInitializer {
 		com.dtrinkets.event.OverloadEventHandler.register();
 		com.dtrinkets.event.OverloadInteractionHandler.register();
 		com.dtrinkets.event.OverloadItemTracker.register();
+		com.dtrinkets.event.CocktailEventHandler.register();
 
 		// 若 d-core 存在，使用反射注册媒质消耗修正器
 		DCoreIntegration.registerMediaCostModifier();
